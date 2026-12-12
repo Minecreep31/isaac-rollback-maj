@@ -29,10 +29,16 @@ JOUER
    Jouer-en-ligne.bat -Delai 3 (de 0 à 6) ; il doit être IDENTIQUE chez les deux joueurs. 20 à 30 minutes
    par partie suffisent ; quitte le jeu normalement à la fin.
 
+MISES À JOUR
+À chaque lancement, le script installe tout seul la dernière version du mod. Il n'accepte
+que des versions signées par Antoine et vérifie chaque fichier.
+
 APRÈS LA PARTIE
-La fenêtre noire affiche « Sauvegardes intactes » et ouvre le dossier avec
-journal_<NOM-DU-PC>_<date>.zip. Envoie ce zip à Antoine, avec en quelques mots ce que tu as
-vu : saccades, téléportations, plantage, etc.
+La fenêtre noire affiche « Sauvegardes intactes ». La première fois, elle te demande si tu
+acceptes d'envoyer automatiquement le journal du mod à Antoine (o/n). Ce journal contient
+seulement les statistiques du mod, pas tes sauvegardes. Si tu refuses, le zip du journal
+s'ouvre dans l'explorateur pour que tu l'envoies à la main. Pour changer d'avis, supprime
+accord-envoi.txt.
 
 EN CAS DE PROBLÈME
 - « version d'Isaac pas celle prévue » : le jeu a été mis à jour, le mod doit l'être aussi.
