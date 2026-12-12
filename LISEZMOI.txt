@@ -1,0 +1,41 @@
+﻿ISAAC ROLLBACK - TEST EN LIGNE (Repentance+ 1.9.7.20)
+=====================================================
+
+Ce paquet lance Isaac avec le mod « rollback » d'Antoine. Il remplace l'attente de l'autre joueur
+par une prédiction suivie d'une correction.
+
+CE QUE LE SCRIPT FAIT (et ne fait pas)
+- Il ne modifie PAS ton installation Steam d'Isaac : il copie le jeu une fois (~2 Go) dans
+  %USERPROFILE%\IsaacRollback\jeu et lance cette copie.
+- Avant chaque partie, il copie tes sauvegardes Steam d'Isaac et ton options.ini dans le dossier
+  « sauvegardes » de ce paquet. De plus, le mod bloque toute écriture dans Steam Cloud : ta partie
+  test ne touchera pas à ta progression.
+- Après la partie, il vérifie que tes sauvegardes sont intactes et prépare un .zip du journal
+  du mod, à renvoyer à Antoine.
+
+INSTALLATION
+1. Décompresse ce dossier n'importe où (ex. Bureau).
+2. Ouvre Steam et connecte-toi. Isaac doit être à jour et FERMÉ.
+3. Double-clique sur Jouer-en-ligne.bat.
+   - La première fois, la copie du jeu prend quelques minutes.
+   - Windows SmartScreen ou ton antivirus peut se méfier de rgonlaunch.exe : il injecte le mod
+     dans le jeu. Autorise-le (« Informations complémentaires » > « Exécuter quand même »).
+   - Laisse la fenêtre noire ouverte pendant toute la partie.
+
+JOUER
+1. Les deux joueurs lancent le jeu par Jouer-en-ligne.bat (pas par Steam directement).
+2. L'hôte crée une partie en ligne et invite l'autre par Steam. L'autre rejoint.
+3. Jouez normalement. Le délai d'input est réglé à 1 par défaut (le réglage de délai du jeu est ignoré). Pour le changer, lance
+   Jouer-en-ligne.bat -Delai 3 (de 0 à 6) ; il doit être IDENTIQUE chez les deux joueurs. 20 à 30 minutes
+   par partie suffisent ; quitte le jeu normalement à la fin.
+
+APRÈS LA PARTIE
+La fenêtre noire affiche « Sauvegardes intactes » et ouvre le dossier avec
+journal_<NOM-DU-PC>_<date>.zip. Envoie ce zip à Antoine, avec en quelques mots ce que tu as
+vu : saccades, téléportations, plantage, etc.
+
+EN CAS DE PROBLÈME
+- « version d'Isaac pas celle prévue » : le jeu a été mis à jour, le mod doit l'être aussi.
+- Plantage : relance simplement ; envoie quand même le zip du journal.
+- Pour tout supprimer : efface ce dossier et %USERPROFILE%\IsaacRollback. Ton Isaac Steam
+  n'a jamais été modifié.
