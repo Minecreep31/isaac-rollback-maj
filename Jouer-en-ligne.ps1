@@ -2,7 +2,7 @@
 # - Ne modifie PAS le dossier Steam du jeu : le jeu est copié une fois dans un dossier à part.
 # - Les sauvegardes Steam sont copiées avant chaque partie, et le mod bloque toute écriture Steam Cloud.
 # - À la fin, le journal du mod est rangé dans le dossier "journaux" à côté de ce script.
-param([string] $Dossier = (Join-Path $env:USERPROFILE 'IsaacRollback\jeu'), [switch] $SansLancer, [ValidateRange(0,6)][int] $Delai = 1)
+param([string] $Dossier = (Join-Path $env:USERPROFILE 'IsaacRollback\jeu'), [switch] $SansLancer, [ValidateRange(-1,6)][int] $Delai = -1)
 $ErrorActionPreference = 'Stop'
 $ici = Split-Path -Parent $MyInvocation.MyCommand.Path
 $modeBase = "arena netrb qdir=16 qmouse=16"
@@ -60,7 +60,8 @@ if ($config.maj) {
 }
 
 if ($modeDistant) { $modeBase = $modeDistant }
-$mode = "$modeBase delay=$Delai"
+# Délai d'input : par défaut, le réglage du jeu (barres des options, celui de l'hôte en ligne) ; -Delai N le force.
+if ($Delai -ge 0) { $mode = "$modeBase delay=$Delai" } else { $mode = $modeBase }
 
 # 1. Steam et le jeu
 $steam = (Get-ItemProperty 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).SteamPath
@@ -104,7 +105,7 @@ Write-Host "Sauvegardes copiées dans $secu"
 
 # 4. Lancement
 if ($SansLancer) { Write-Host 'Vérification terminée, tout est prêt (jeu non lancé).' -ForegroundColor Green; exit 0 }
-Write-Host "Lancement du jeu avec le mod (délai d'input : $Delai)..."
+if ($Delai -ge 0) { Write-Host "Lancement du jeu avec le mod (délai d'input forcé : $Delai)..." } else { Write-Host "Lancement du jeu avec le mod (délai d'input : réglage du jeu, 1 barre = 0 frame)..." }
 # Quand on rejoint un salon dont l'hôte a d'autres mods, le mod adapte les mods, quitte le jeu et laisse
 # « relance.txt » (numéro du salon) : on relance alors le jeu directement dans ce salon.
 $relance = Join-Path $Dossier 'relance.txt'
