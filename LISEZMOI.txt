@@ -33,6 +33,8 @@ JOUER
    et le délai, puis les FPS (images par seconde). F2 l'affiche ou la cache.
    Si les deux jeux ne calculent plus la même chose (désynchro), un message le signale
    à cet endroit pendant quelques secondes : envoyez alors le journal.
+   Si le ping dépasse 150 ms pendant 5 s, un message le signale aussi (au plus une fois par minute).
+   En entrant dans un salon, le mod estime le ping avec l'hôte (par Steam) et prévient s'il dépasse 150 ms.
 5. Dans le salon, le mod vérifie les mods des deux joueurs (versions, mods absents, mods connus pour
    casser le rollback comme Musicar) et affiche une fenêtre s'il y a un problème.
 
