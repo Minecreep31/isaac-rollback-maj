@@ -30,7 +30,9 @@ JOUER
    moins de 60 ms = 0 frame, 60-100 ms = 1, 100-160 ms = 2, au-delà = 3 (affiché « AUTO (n) » dans les options). Jouer-en-ligne.bat -Delai 3 (de 0 à 6) force un délai, à mettre
    IDENTIQUE chez les deux joueurs. Quitte le jeu normalement à la fin.
 4. En partie, une petite ligne en haut à gauche affiche le ping estimé, les corrections par seconde
-   et le délai. F2 l'affiche ou la cache.
+   et le délai, puis les FPS (images par seconde). F2 l'affiche ou la cache.
+   Si les deux jeux ne calculent plus la même chose (désynchro), un message le signale
+   à cet endroit pendant quelques secondes : envoyez alors le journal.
 5. Dans le salon, le mod vérifie les mods des deux joueurs (versions, mods absents, mods connus pour
    casser le rollback comme Musicar) et affiche une fenêtre s'il y a un problème.
 
