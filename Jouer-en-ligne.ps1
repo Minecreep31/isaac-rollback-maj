@@ -127,7 +127,16 @@ do {
     if ((Test-Path $relance) -and $n -lt 2) {
         $salon = (Get-Content $relance -TotalCount 1).Trim()
         Remove-Item $relance -ErrorAction SilentlyContinue
-        if ($salon -match '^[0-9]+$') {
+        if ($salon -eq '0') {
+            # v22 : mods activés après le lancement, le mod demande une relance simple (sans salon)
+            $n++
+            if (Test-Path $journal) { Copy-Item $journal (Join-Path $Dossier "rollback_avant_relance_$n.log") -Force }
+            Write-Host "Mods activés pendant la partie : relance du jeu pour qu'ils soient pris en compte..." -ForegroundColor Cyan
+            Start-Sleep 3
+            $argsJeu = @()
+            $encore = $true
+        }
+        elseif ($salon -match '^[0-9]+$') {
             $n++
             Set-Content (Join-Path $Dossier 'relance_faite.txt') $salon -Encoding ascii
             if (Test-Path $journal) { Copy-Item $journal (Join-Path $Dossier "rollback_avant_relance_$n.log") -Force }
