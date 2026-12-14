@@ -28,6 +28,10 @@ JOUER
 3. Jouez normalement. Le délai d'input est réglé à 1 par défaut (le réglage de délai du jeu est ignoré). Pour le changer, lance
    Jouer-en-ligne.bat -Delai 3 (de 0 à 6) ; il doit être IDENTIQUE chez les deux joueurs. 20 à 30 minutes
    par partie suffisent ; quitte le jeu normalement à la fin.
+4. En partie, une petite ligne en haut à gauche affiche le ping estimé, les corrections par seconde
+   et le délai. F2 l'affiche ou la cache.
+5. Dans le salon, le mod vérifie les mods des deux joueurs (versions, mods absents, mods connus pour
+   casser le rollback comme Musicar) et affiche une fenêtre s'il y a un problème.
 
 MISES À JOUR
 À chaque lancement, le script installe tout seul la dernière version du mod. Il n'accepte
