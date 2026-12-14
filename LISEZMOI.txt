@@ -26,8 +26,8 @@ JOUER
 1. Les deux joueurs lancent le jeu par Jouer-en-ligne.bat (pas par Steam directement).
 2. L'hôte crée une partie en ligne et invite l'autre par Steam. L'autre rejoint.
 3. Jouez normalement. Le délai d'input est celui des options de l'HÔTE (barres « Online input delay ») ;
-   5 barres = AUTO : le mod mesure le ping pendant la partie et choisit le délai de la partie suivante
-   (affiché « AUTO (n) » dans les options). Jouer-en-ligne.bat -Delai 3 (de 0 à 6) force un délai, à mettre
+   5 barres = AUTO : le mod suit le ping (et ses variations) pendant la partie et ajuste le délai :
+   moins de 60 ms = 0 frame, 60-100 ms = 1, 100-160 ms = 2, au-delà = 3 (affiché « AUTO (n) » dans les options). Jouer-en-ligne.bat -Delai 3 (de 0 à 6) force un délai, à mettre
    IDENTIQUE chez les deux joueurs. Quitte le jeu normalement à la fin.
 4. En partie, une petite ligne en haut à gauche affiche le ping estimé, les corrections par seconde
    et le délai. F2 l'affiche ou la cache.
