@@ -34,7 +34,8 @@ JOUER
    Si ton perso fait quelque chose que tu n'as pas demandé, appuie sur F3 tout de suite : le mod
    écrit dans le journal les 3 dernières secondes (touches enfoncées, inputs envoyés, positions).
    Si les deux jeux ne calculent plus la même chose (désynchro), un message le signale
-   à cet endroit pendant quelques secondes : envoyez alors le journal.
+   à cet endroit pendant quelques secondes : envoyez alors le journal. Depuis la version 36,
+   la partie continue (avant, le jeu séparait les deux joueurs).
    Si le ping dépasse 150 ms pendant 5 s, un message le signale aussi (au plus une fois par minute).
    En entrant dans un salon, le mod estime le ping avec l'hôte (par Steam) et prévient s'il dépasse 150 ms.
 5. Dans le salon, le mod vérifie les mods des deux joueurs (versions, mods absents, mods connus pour
@@ -50,7 +51,7 @@ que des versions signées par Antoine et vérifie chaque fichier.
 APRÈS LA PARTIE
 La fenêtre noire affiche « Sauvegardes intactes ». La première fois, elle te demande si tu
 acceptes d'envoyer automatiquement le journal du mod à Antoine (o/n). Ce journal contient
-seulement les statistiques du mod, pas tes sauvegardes. Si tu refuses, le zip du journal
+seulement les statistiques du mod (et les rapports de désynchro du jeu), pas tes sauvegardes. Si tu refuses, le zip du journal
 s'ouvre dans l'explorateur pour que tu l'envoies à la main. Pour changer d'avis, supprime
 accord-envoi.txt.
 
@@ -59,5 +60,6 @@ EN CAS DE PROBLÈME
 - Plantage : relance simplement ; envoie quand même le zip du journal.
 - Partie coupée en début de run (« connexion perdue ») : envoyez tous les deux le zip du journal.
   Depuis la version 32, il note ce qui a fait quitter le salon.
+  C'était le jeu qui séparait les joueurs après une désynchro : coupé depuis la version 36.
 - Pour tout supprimer : efface ce dossier et %USERPROFILE%\IsaacRollback. Ton Isaac Steam
   n'a jamais été modifié.

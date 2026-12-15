@@ -111,6 +111,7 @@ if ($Delai -ge 0) { Write-Host "Lancement du jeu avec le mod (délai d'input for
 $relance = Join-Path $Dossier 'relance.txt'
 Remove-Item $relance, (Join-Path $Dossier 'relance_faite.txt') -ErrorAction SilentlyContinue
 $journal = Join-Path $Dossier 'rollback.log'
+$debutJeu = Get-Date
 $argsJeu = @()
 $n = 0
 do {
@@ -162,6 +163,18 @@ else { Write-Host 'Sauvegardes intactes.' -ForegroundColor Green }
 $jdir = Join-Path $ici "journaux\$date"
 New-Item -ItemType Directory -Force $jdir | Out-Null
 Get-ChildItem (Join-Path $Dossier 'rollback*.log*') -ErrorAction SilentlyContinue | Copy-Item -Destination $jdir
+# v36 : rapports de désynchro écrits par le jeu pendant cette session (positions des entités, pas de noms)
+$desyncs = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Binding of Isaac Repentance+\online_logs\desyncs'
+if (Test-Path $desyncs) {
+    $k = 0
+    Get-ChildItem $desyncs -Directory -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $debutJeu } | Select-Object -Last 5 | ForEach-Object {
+        $k++
+        foreach ($n in 'desync_framestate.txt', 'desync_rng_history.txt') {
+            $src = Join-Path $_.FullName $n
+            if (Test-Path $src) { Copy-Item $src (Join-Path $jdir ("jeu_$k" + '_' + $n)) -ErrorAction SilentlyContinue }
+        }
+    }
+}
 $zip = Join-Path $ici "journal_$($env:COMPUTERNAME)_$date.zip"
 Compress-Archive -Path (Join-Path $jdir '*') -DestinationPath $zip -Force -ErrorAction SilentlyContinue
 if (Test-Path $journal) {
@@ -175,7 +188,7 @@ if ($config.journaux -and (Test-Path $zip)) {
     if (-not (Test-Path $accordFile)) {
         Write-Host ''
         Write-Host "Envoyer automatiquement le journal du mod à Antoine après chaque partie ?" -ForegroundColor Cyan
-        Write-Host "(il contient seulement les statistiques du mod : frames, corrections, erreurs ; pas tes sauvegardes)"
+        Write-Host "(il contient seulement les statistiques du mod : frames, corrections, erreurs, et les rapports de désynchro du jeu ; pas tes sauvegardes)"
         $r = Read-Host 'o = oui, n = non'
         Set-Content $accordFile ($(if ($r -match '^[oOyY]') { 'oui' } else { 'non' })) -Encoding ascii
     }
