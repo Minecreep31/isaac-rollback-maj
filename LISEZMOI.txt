@@ -31,6 +31,8 @@ JOUER
    IDENTIQUE chez les deux joueurs. Quitte le jeu normalement à la fin.
 4. En partie, une petite ligne en haut à gauche affiche le ping estimé, les corrections par seconde
    et le délai, puis les FPS (images par seconde). F2 l'affiche ou la cache.
+   Si ton perso fait quelque chose que tu n'as pas demandé, appuie sur F3 tout de suite : le mod
+   écrit dans le journal les 3 dernières secondes (touches enfoncées, inputs envoyés, positions).
    Si les deux jeux ne calculent plus la même chose (désynchro), un message le signale
    à cet endroit pendant quelques secondes : envoyez alors le journal.
    Si le ping dépasse 150 ms pendant 5 s, un message le signale aussi (au plus une fois par minute).
