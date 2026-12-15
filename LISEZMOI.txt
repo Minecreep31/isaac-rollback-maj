@@ -55,5 +55,7 @@ accord-envoi.txt.
 EN CAS DE PROBLÈME
 - « version d'Isaac pas celle prévue » : le jeu a été mis à jour, le mod doit l'être aussi.
 - Plantage : relance simplement ; envoie quand même le zip du journal.
+- Partie coupée en début de run (« connexion perdue ») : envoyez tous les deux le zip du journal.
+  Depuis la version 32, il note ce qui a fait quitter le salon.
 - Pour tout supprimer : efface ce dossier et %USERPROFILE%\IsaacRollback. Ton Isaac Steam
   n'a jamais été modifié.
