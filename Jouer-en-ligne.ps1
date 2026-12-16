@@ -106,49 +106,19 @@ Write-Host "Sauvegardes copiées dans $secu"
 # 4. Lancement
 if ($SansLancer) { Write-Host 'Vérification terminée, tout est prêt (jeu non lancé).' -ForegroundColor Green; exit 0 }
 if ($Delai -ge 0) { Write-Host "Lancement du jeu avec le mod (délai d'input forcé : $Delai)..." } else { Write-Host "Lancement du jeu avec le mod (délai d'input : réglage du jeu, 1 barre = 0 frame)..." }
-# Quand on rejoint un salon dont l'hôte a d'autres mods, le mod adapte les mods, quitte le jeu et laisse
-# « relance.txt » (numéro du salon) : on relance alors le jeu directement dans ce salon.
-$relance = Join-Path $Dossier 'relance.txt'
-Remove-Item $relance, (Join-Path $Dossier 'relance_faite.txt') -ErrorAction SilentlyContinue
+# v44 : plus de relance automatique (la synchronisation des mods est retirée : mods refusés en ligne comme dans le jeu de base)
+Remove-Item (Join-Path $Dossier 'relance.txt'), (Join-Path $Dossier 'relance_faite.txt') -ErrorAction SilentlyContinue
 $journal = Join-Path $Dossier 'rollback.log'
 $debutJeu = Get-Date
-$argsJeu = @()
-$n = 0
-do {
-    & (Join-Path $ici 'rgonlaunch.exe') $Dossier --direct @argsJeu
-    if ($LASTEXITCODE -ne 0) { Fin "Le lanceur a échoué (code $LASTEXITCODE). Ton antivirus l'a peut-être bloqué." }
-    Start-Sleep 3
-    if (Test-Path $journal) {
-        $debut = Get-Content $journal -Encoding utf8 -TotalCount 3
-        if ($debut -match 'désactivé') { Write-Host ($debut -join "`n") -ForegroundColor Yellow }
-    }
-    Write-Host 'Partie en cours. Ne ferme pas cette fenêtre : elle range le journal quand tu quittes le jeu.' -ForegroundColor Green
-    while (Get-Process isaac-ng -ErrorAction SilentlyContinue) { Start-Sleep 2 }
-    $encore = $false
-    if ((Test-Path $relance) -and $n -lt 2) {
-        $salon = (Get-Content $relance -TotalCount 1).Trim()
-        Remove-Item $relance -ErrorAction SilentlyContinue
-        if ($salon -eq '0') {
-            # v22 : mods activés après le lancement, le mod demande une relance simple (sans salon)
-            $n++
-            if (Test-Path $journal) { Copy-Item $journal (Join-Path $Dossier "rollback_avant_relance_$n.log") -Force }
-            Write-Host "Mods activés pendant la partie : relance du jeu pour qu'ils soient pris en compte..." -ForegroundColor Cyan
-            Start-Sleep 3
-            $argsJeu = @()
-            $encore = $true
-        }
-        elseif ($salon -match '^[0-9]+$') {
-            $n++
-            Set-Content (Join-Path $Dossier 'relance_faite.txt') $salon -Encoding ascii
-            if (Test-Path $journal) { Copy-Item $journal (Join-Path $Dossier "rollback_avant_relance_$n.log") -Force }
-            Write-Host "Mods adaptés à ceux de l'hôte : relance du jeu et retour dans le salon..." -ForegroundColor Cyan
-            Start-Sleep 3
-            $argsJeu = @('+connect_lobby', $salon)
-            $encore = $true
-        }
-    }
-} while ($encore)
-Remove-Item (Join-Path $Dossier 'relance_faite.txt') -ErrorAction SilentlyContinue
+& (Join-Path $ici 'rgonlaunch.exe') $Dossier --direct
+if ($LASTEXITCODE -ne 0) { Fin "Le lanceur a échoué (code $LASTEXITCODE). Ton antivirus l'a peut-être bloqué." }
+Start-Sleep 3
+if (Test-Path $journal) {
+    $debut = Get-Content $journal -Encoding utf8 -TotalCount 3
+    if ($debut -match 'désactivé') { Write-Host ($debut -join "`n") -ForegroundColor Yellow }
+}
+Write-Host 'Partie en cours. Ne ferme pas cette fenêtre : elle range le journal quand tu quittes le jeu.' -ForegroundColor Green
+while (Get-Process isaac-ng -ErrorAction SilentlyContinue) { Start-Sleep 2 }
 
 # 5. Après la partie : vérification des sauvegardes et journal
 $modifs = foreach ($r in $remotes) {

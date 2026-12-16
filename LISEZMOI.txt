@@ -38,11 +38,8 @@ JOUER
    la partie continue (avant, le jeu séparait les deux joueurs).
    Si le ping dépasse 150 ms pendant 5 s, un message le signale aussi (au plus une fois par minute).
    En entrant dans un salon, le mod estime le ping avec l'hôte (par Steam) et prévient s'il dépasse 150 ms.
-5. Dans le salon, le mod vérifie les mods des deux joueurs (versions, mods absents, mods connus pour
-   casser le rollback comme Musicar) et affiche une fenêtre s'il y a un problème.
-   Le jeu charge les mods à son lancement : si tu coches ou décoches un mod ensuite, relance le jeu
-   avant de jouer (le mod te le rappelle). Les mods auxquels la synchro t'a abonné sont retirés quand
-   l'hôte ne les utilise plus.
+5. Mods : comme dans le jeu de base, le jeu en ligne refuse les mods (« Mods are not allowed in
+   online play »). Désactive l'option Mods du jeu (ou tous les mods), puis relance le jeu avant de jouer.
 
 MISES À JOUR
 À chaque lancement, le script installe tout seul la dernière version du mod. Il n'accepte
